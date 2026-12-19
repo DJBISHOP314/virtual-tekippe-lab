@@ -39,7 +39,7 @@ input[type=file]{max-width:100%;font-size:12px}.setupActions{margin-bottom:12px}
 #pendulumCanvas{height:480px}
 @media(max-width:930px){#pendulumCanvas{height:390px}}@media(max-width:550px){#pendulumCanvas{height:330px}.view{display:block}}
 </style></head><body>
-<header><div class="headrow"><div><h1>Virtual Tekippe Laboratory</h1><p>Dave Bishop, Boston University</p><span class="version">Draft two · v1.5.0 · Continuous mechanical regulator</span></div><div class="actions" style="margin:0"><button id="microset" title="Open live MicroSet in a separate window">MicroSet monitor</button><button id="talk">Talk to me</button></div></div></header>
+<header><div class="headrow"><div><h1>Virtual Tekippe Laboratory</h1><p>Dave Bishop, Boston University</p><span class="version">Public beta · v1.5.1 · Continuous mechanical regulator</span></div><div class="actions" style="margin:0"><button id="microset" title="Open live MicroSet in a separate window">MicroSet monitor</button><button id="talk">Talk to me</button></div></div></header>
 <div id="commandPanel" class="command" hidden><form id="commandForm" class="commandform"><input type="text" id="commandText" placeholder="What would you like to do?" aria-label="Voice or typed command"><button type="submit" class="primary">Execute</button><button id="listen" type="button">Listen</button></form><p id="commandStatus" class="muted">Try “start run”, “show analysis”, “set drive weight to 24”, “plot frequency vs amplitude”. Browser speech recognition may require permission and internet. Typed commands work offline.</p></div>
 <nav aria-label="Laboratory pages" id="tabs"></nav><div class="livebar"><span id="globalStatus" role="status">Ready · checked baseline loaded.</span><span id="globalClock">00:00:00.000</span><span id="globalWeight">12 lb</span><button id="globalPause" disabled>Pause</button><button id="globalStep" disabled>Step cycle</button><button id="globalStop" disabled>Stop</button></div>
 <main>
@@ -48,7 +48,7 @@ input[type=file]{max-width:100%;font-size:12px}.setupActions{margin-bottom:12px}
 <section class="panel">
 <h2>Experiment settings</h2>
 <div class="formgrid">
-<label>Clock speed<select id="speed"><option value="1" selected>Real time (1×)</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="0">Fast as possible</option></select></label>
+<label>Clock speed<select id="speed"><option value=".05">0.05× (20× slower)</option><option value=".1">0.1× (10× slower)</option><option value=".25">0.25× (4× slower)</option><option value=".5">0.5× (half speed)</option><option value="1" selected>Real time (1×)</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="0">Fast as possible</option></select></label>
 <label>Time step (µs)<select id="dt"><option selected>200</option><option>100</option><option>50</option></select></label>
 <label>Starting semi-arc (°)<input id="amp" type="number" min=".46" max="2" step="any" value="1"></label>
 <label>Quality factor Q<input id="q" type="number" min="100" max="50000" step="any" value="7740"></label>
@@ -253,7 +253,7 @@ input[type=file]{max-width:100%;font-size:12px}.setupActions{margin-bottom:12px}
 <p class="muted">Nominal per-component losses are a provisional allocation of the previous 64.2318% calibrated efficiency: two 2% mesh losses and three 12.5488% arbor load losses; zero fixed drag until measured. This follows Tekippe’s account of arbor losses dominating gear-mesh losses, without implying measured percentages. They reproduce the previous forward torque at all weights with the bare shaft. The power train budgets the available forward torque; it does not integrate separate gear degrees of freedom, backlash or static/reverse friction. Pallet sliding friction is separate. Change train parameters before starting a run; weight and environment can still change live.</p>
 </section></div>
 
-</main><footer>VTL v1.5.0 · Local mechanical simulation · Planar research model; not a production drawing.</footer>
+</main><footer>VTL v1.5.1 · Local mechanical simulation · Planar research model; not a production drawing.</footer>
 <script>
 const VTL=(function(){// User-corrected Graham profile: 18°/6° measured from ONE tooth radial datum,
 // 12° included flank angle, straight 0.5° tip chord. SI, planar front view.
@@ -1499,7 +1499,7 @@ function liveStateText(){
  const target=num('speed'),elapsed=(performance.now()-live.rateWall)/1000;
  const actual=elapsed>0?(s.duration-live.rateSim)/elapsed:0;
  if(elapsed>=2){live.measuredSpeed=actual;live.rateWall=performance.now();live.rateSim=s.duration;}
- $('status').className='';$('status').textContent=(live.stopRequested?'Stopping':live.stepping?'Stepping':live.paused?'Paused':'Running')+' · '+clockText(s.duration)+' · '+s.lockCount+' locks · '+fmt(live.measuredSpeed??0,1)+'× achieved';
+ $('status').className='';$('status').textContent=(live.stopRequested?'Stopping':live.stepping?'Stepping':live.paused?'Paused':'Running')+' · '+clockText(s.duration)+' · '+s.lockCount+' locks · '+fmt(live.measuredSpeed??0,target>0&&target<1?2:1)+'× achieved';
  $('globalClock').textContent=clockText(s.duration);$('globalWeight').textContent=fmt(s.weight_lb,3)+' lb';$('weightStatus').textContent='Actual drive: '+fmt(s.weight_lb,3)+' lb'+(live.pendingWeight!==null?' · change pending':'')+'.';
  $('environmentStatus').textContent=(live.envError?live.envError+' · ':'')+'Actual: '+fmt(s.temperature_C,2)+' °C · '+fmt(s.pressure_Torr,2)+' Torr · '+fmt(s.humidity_pct,1)+'% RH · g '+fmt(s.gravity_m_s2,6)+' m/s²'+(live.pendingEnvironment?' · change pending':live.lastEnvironmentTime!==undefined?' · changed at '+fmt(live.lastEnvironmentTime,3)+' s':'');
  $('finalAmp').textContent=fmt(s.amplitudeFinal_deg,5)+'°';$('locks').textContent=s.lockCount;$('drops').textContent=s.discharges;$('balance').textContent=fmt(s.maxEnergyBalanceError_nJ,4)+' nJ';
@@ -1525,7 +1525,7 @@ function getDisplayAt(t){
 function animateLive(now){
  if(!live||!result)return;
  const latest=result.summary.duration,speed=num('speed');let target=latest;
- if(!live.paused&&!live.stopRequested&&speed===1){target=Math.min(latest,live.anchorSim+(now-live.anchorWall)/1000);}
+ if(!live.paused&&!live.stopRequested&&speed>0&&speed<=1){target=Math.min(latest,live.anchorSim+(now-live.anchorWall)/1000*speed);}
  // At accelerated speeds display the latest solved state, rather than inventing intervening motion.
  displaySample=getDisplayAt(target);if(currentPage==='lab')update();if(currentPage==='train')drawTrainDiagram(displaySample?.wheel_deg??0);liveFrame=requestAnimationFrame(animateLive);
 }
@@ -1539,9 +1539,10 @@ function pumpClock(){
  if(live.pendingStep){const kind=live.pendingStep;live.pendingStep=null;live.stepping=true;live.inFlight=true;syncControls(true);worker.postMessage({type:'step',kind});return;}
  if(live.paused){syncControls(true);return;}
  const t=result.summary.duration,speed=num('speed'),wall=performance.now(),desired=live.anchorSim+(wall-live.anchorWall)/1000*speed;
- // Compute a small look-ahead buffer at real time, and larger chunks in fast mode.
- let target=speed===0?t+1:Math.min(t+(speed===1?.20:.60),desired+(speed===1?.22:.5));
- if(target<t+.035){queueClock(20);return;}
+ // Pace the solver and display together at slow or real-time speeds.
+ const paced=speed>0&&speed<=1,chunk=paced?Math.max(.005,.20*speed):.60,lead=paced?Math.max(.005,.22*speed):.5,minAdvance=paced?Math.max(.005,.035*speed):.035;
+ let target=speed===0?t+1:Math.min(t+chunk,desired+lead);
+ if(target<t+minAdvance){queueClock(20);return;}
  // Use the recording grid for chunk boundaries, not arbitrary resets.
  target=Math.ceil(target/.005-1e-8)*.005;live.inFlight=true;worker.postMessage({type:'advance',target});
 }
