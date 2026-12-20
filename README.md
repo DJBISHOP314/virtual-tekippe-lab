@@ -1,12 +1,18 @@
 # Virtual Tekippe Laboratory
 
-**Dave Bishop, Boston University** — Public beta v1.6.2
+**Dave Bishop, Boston University** — Public beta v1.6.3
 
-[Launch the Virtual Tekippe Laboratory](https://djbishop314.github.io/virtual-tekippe-lab/?release=1.6.2)
+[Launch the Virtual Tekippe Laboratory](https://djbishop314.github.io/virtual-tekippe-lab/?release=1.6.3)
 
 An independent continuously running mechanical regulator digital twin. The nominal configuration retains Tekippe's pendant-mounted pallets, loaded strip suspension, 30-tooth wheel, 240/10 and 240/8 train, 720:1 overall reduction, 0.250-inch winding arbor, working 1.179-inch wheel diameter, entrance slide 0.00372 in down and 0.012° CW rotation, exit slide 0.0024449 in up and 0.008° CW rotation. Optional experimental changes do not alter the reference on reset. Historical documents do not establish that Tekippe rotated his pallets; alternative adjustments are research hypotheses.
 
-## Release 1.6.2 — stability and metrology
+## Release 1.6.3 — geometry-based pendulum damping
+
+- Default geometry-based aerodynamic losses for the estimated tapered horizontal bob and exposed rods, using a harmonic viscous/finite-Re drag law with low-pressure crossover. The reference total Q of 7,740 calibrates the pressure-independent residual; the residual stays fixed during pressure changes.
+- The unscaled geometry predicts vertical-bob Q ≈ 4,950 versus the reported 3,800. A common drag scale of 1.83955 fits the orientation difference; reference gas-only Q ≈ 10,996, residual Q ≈ 26,334, total vacuum Q ≈ 26,139 including the separately modeled strip mode. The vertical observation is a calibration constraint, not an independent validation. Bob length, reference semi-arc and scale are adjustable; the exact bob shape/dimensions and ringdown reference conditions remain uncertain. A legacy density fraction option retains previous behavior.
+- Gas and residual Q estimates appear in Laboratory and Clock setup. Reference amplitude is a narrowband engineering approximation, not instantaneous nonlinear drag.
+
+## Stability and metrology (1.6.2, retained)
 
 - Explicit guards for invalid or non-finite numerical inputs, missing locks, pathological repeated contact and integration-work limits.
 - Exact measured versus true timing, gap-safe timing groups, preserved weight-step baseline through rolling retention, lazy spectra, and free-ringdown-only Q.
