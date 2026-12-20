@@ -1,14 +1,14 @@
 # Virtual Tekippe Laboratory
 
-**Dave Bishop, Boston University** — Public beta v1.6.0
+**Dave Bishop, Boston University** — Public beta v1.6.1
 
-[Launch the Virtual Tekippe Laboratory](https://djbishop314.github.io/virtual-tekippe-lab/?release=1.6.0)
+[Launch the Virtual Tekippe Laboratory](https://djbishop314.github.io/virtual-tekippe-lab/?release=1.6.1)
 
-An independent continuously running mechanical regulator digital twin. The nominal configuration is unchanged: Tekippe's pendant-mounted pallets, loaded strip suspension, 30-tooth wheel, 240/10 and 240/8 train, 720:1 overall reduction, 0.250-inch winding arbor, working 1.179-inch wheel diameter, entrance slide 0.0035 in down, exit slide 0.0025 in up. Optional experimental changes do not alter the reference on reset. Historical documents do not establish that Tekippe rotated his pallets; alternative adjustments are research hypotheses.
+An independent continuously running mechanical regulator digital twin. The nominal configuration retains Tekippe's pendant-mounted pallets, loaded strip suspension, 30-tooth wheel, 240/10 and 240/8 train, 720:1 overall reduction, 0.250-inch winding arbor, working 1.179-inch wheel diameter, entrance slide 0.00372 in down and 0.012° CW rotation, exit slide 0.0024449 in up and 0.008° CW rotation. Optional experimental changes do not alter the reference on reset. Historical documents do not establish that Tekippe rotated his pallets; alternative adjustments are research hypotheses.
 
-## New in version 1.6.0
+## New in version 1.6.1
 
-- **Clock setup → Recoil engineering**: Six independent adjustments. Positive entrance/exit slides move the entire pallet down/up respectively. Positive CW rotation turns the entire pallet around the landing/impulse corner. The Bishop center offsets move only the entrance/exit landing-circle centers down/up and recompute the radius through the original corner, leaving the impulse face unchanged. Apply independently or in combination. Use Preview adjusted geometry and the existing magnifier; stop the clock before changing geometry.
+- **Clock setup → Recoil engineering**: Four independent adjustments: entrance down and exit up rigid slides, plus independent CW rotations around each landing/impulse corner. Public nominal: entrance 0.00372 in down, 0.012° CW; exit 0.0024449 in up, 0.008° CW. The fitted weight-step response is +0.610 s/day initially and approximately +0.101 s/day at equilibrium. The rotations are a modeling hypothesis, not Tekippe measurements.
 - **Clock setup → Advanced escapement contact and suspension**: Optional elastic normal contact, velocity-dependent friction with near-static holding-force limit, rigid-impact restitution, repeated individual tooth pitch/radius/friction errors, eccentricity, cubic/quintic restoring torque, additional suspension Q, modulus temperature coefficient, Maxwell relaxation, regulating trim and lateral support alignment. Experimental defaults are off.
 - **Power train → Dynamic gear train**: Optional three independently moving shaft inertias, backlash, elastic meshes, mesh damping, periodic transmission errors, motion-work drag/inertia, velocity-dependent arbor drag and cord layer transitions. Average losses remain editable. The meshes are reduced-order springs and harmonic error models, not tooth-surface contact simulations. The ordinary rigid equivalent remains the default and preserves the previously calibrated behavior.
 - **Escapement research**: Measured-in-simulation energy budget for every full oscillation, including signed landing and impulse work, sliding loss, damping and impacts; CSV export. Fine adjustment bench, first-order regulation and isochrony estimates. Two-dimensional parameter map with independent control combinations, multiple optimization objectives, optional sampled clearance rejection, and application/export of best valid point. Each point is a short deterministic solve, not steady-state equilibrium.
