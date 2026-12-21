@@ -1,12 +1,20 @@
 # Virtual Tekippe Laboratory
 
-**Dave Bishop, Boston University** — Public beta v1.6.4
+**Dave Bishop, Boston University** — Public beta v1.6.5
 
-[Launch the Virtual Tekippe Laboratory](https://djbishop314.github.io/virtual-tekippe-lab/?release=1.6.4)
+[Launch the Virtual Tekippe Laboratory](https://djbishop314.github.io/virtual-tekippe-lab/?release=1.6.5)
 
 An independent continuously running mechanical regulator digital twin. The nominal configuration retains Tekippe's pendant-mounted pallets, loaded strip suspension, 30-tooth wheel, 240/10 and 240/8 train, 720:1 overall reduction, 0.250-inch winding arbor, working 1.179-inch wheel diameter, entrance slide 0.005022 in down and 0.090° CCW rotation, exit slide 0.000048898 in up and 0.130° CCW rotation. Optional experimental changes do not alter the reference on reset. Historical documents do not establish that Tekippe rotated his pallets; alternative adjustments are research hypotheses.
 
-[Download the version-matched PDF user manual](VTL_User_Manual_1.6.4.pdf). The main page has the same download link.
+[Download the version-matched PDF user manual](VTL_User_Manual_1.6.5.pdf). The main page has the same download link.
+
+## Release 1.6.5 — Graph 1 benchmark and exploratory pulley fit
+
+- Corrected historical benchmark from Tekippe's original April 2010 Graph 1, p. 137: the first four-minute post-step bar is approximately +2.59 s/day (not +0.6); the next is +0.87. Subsequent bars are visually digitized and shown alongside the reduced model, with matching CSV intervals. The published eventual rate is approximately +0.1 s/day. The first bar includes weight application; no unexplained phase impulse was inserted.
+- Exploratory 2:1 reeving (12 lb suspended = 6 lb cord tension, 24 lb = 12 lb), Q = 7740. Entrance down 0.005 in, exit up 0.0001 in, rotations 0.15° and 0.20° CCW, lift 0.7°, drop 1°, μ = 0.0409327166. Each of three arbor loss fractions is 48.00512493%, both mesh losses 2%, forward net fraction 0.135. **Efficiency is an unmeasured, unusually low fit parameter; this is not a validated historical reconstruction.** This candidate loads separately; nominal settings remain unchanged.
+- Calculated instantaneous rate gain +0.934 s/day, first four-minute mean +0.870, next +0.755, final +0.148, final semi-arc 1.2333°. RMS residual over fourteen recovery bars after the first decreases from 0.338 to 0.119 s/day. The first bar remains unexplained. Leading-order circular error contribution grows from −0.060 to −0.857 s/day. The remainder is not separately identified with escapement error alone.
+- 143 initial scans plus focused maps and validation. 10,608 sampled/event outline frames at 24 operating-state audits, no >2 µm interference; max 0.00693 µm. Rates in half-step and held-out intermediate amplitude checks differ by <0.001 s/day from the 100 µs contact grid. An uninterrupted 140 s contact simulation with a 12→24 lb change at 20 s measured +0.934, +0.905 and +0.873 s/day after 10, 60 and 120 seconds respectively. No solver stop. Full four-hour curves are reduced order, not contact runs. Research results can be reproduced from the stored contact map and validation data.
+- Source: [Tekippe, Graph 1](https://raynerd.co.uk/downloads/tekippe/Regulator-385_131.pdf#page=7). The exact reeving used for the recorded experiment is not established in the article. See the revised manual Appendix D.
 
 ## Release 1.6.4 — reciprocal train losses and weight-step recalibration
 
